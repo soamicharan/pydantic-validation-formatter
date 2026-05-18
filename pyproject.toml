@@ -1,19 +1,23 @@
-[tool.poetry]
+[project]
 name = "pydantic-validation-formatter"
-version = "0.1.1"
+version = "0.2"
 description = "This is a package that allows to customize pydantic built-in validation error messages"
-authors = ["Soami Charan <charansoami@gmail.com>"]
-maintainers = ["Soami Charan <charansoami@gmail.com>"]
-license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/soamicharan/pydantic-validation-formatter"
+requires-python = ">=3.8,<4"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Soami Charan", email = "charansoami@gmail.com" }]
+maintainers = [{ name = "Soami Charan", email = "charansoami@gmail.com" }]
 keywords = ["python", "pydantic", "sqlmodel"]
+dependencies = [
+    "pydantic>=2.6.3,<3",
+]
 
-[tool.poetry.dependencies]
-python = "^3.8"
-pydantic = "^2.6.3"
+[project.urls]
+Repository = "https://github.com/soamicharan/pydantic-validation-formatter"
 
+[project.optional-dependencies]
+test = ["pytest>=8"]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
